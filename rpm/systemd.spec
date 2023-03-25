@@ -54,7 +54,7 @@ Patch41:        0001-aarch64-Force-udev-path.-Contributes-to-JB-49681.patch
 #Patch44:        systemd-239-core-don-t-include-libmount.h-in-a-header-file-8580.patch
 Patch45:        systemd-pam_selinux-remove.patch
 #Patch46:        systemd-241-meson-rename-Ddebug-to-Ddebug-extra.patch
-#Patch47:        systemd-240-meson-unify-linux-stat.h-check-with-other-checks-and.patch
+Patch47:        systemd-240-meson-unify-linux-stat.h-check-with-other-checks-and.patch
 #Patch48:        systemd-239-meson-avoid-warning-about-comparison-of-bool-and-str.patch
 #Patch49:        systemd-240-meson-drop-name-argument-in-cc.has_argument-8878.patch
 #Patch50:        systemd-240-meson-use-triple-quote-delimition-in-one-more-place.patch
