@@ -9,8 +9,8 @@
 
 Name:           systemd
 Url:            https://github.com/sailfishos/systemd
-Version:        238
-Release:        1
+Version:        239
+Release:        50
 # For a breakdown of the licensing, see README
 License:        LGPLv2+ and MIT and GPLv2+
 Summary:        A System and Service Manager
