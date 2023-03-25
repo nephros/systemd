@@ -251,7 +251,7 @@ CONFIGURE_OPTS=(
 %endif
         # those also will not work during boostrap if enabled
         -Dresolve=false
-        -Dmyhostname=false
+        -Dnss-myhostname=false
         -Dmachined=false
         # end
         -Dkmod=true
