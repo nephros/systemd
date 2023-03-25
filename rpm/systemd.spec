@@ -35,40 +35,40 @@ Patch20:        systemd-Define-__NR_kcmp-if-it-is-not-defined.patch
 # Workaround for JB#36605. Should be removed after implementing UDEV events
 # handling in initramfs.
 #Patch24:        systemd-udev-lvm-workaround.patch
-Patch25:        systemd-225-add-pam-systemd-timeout-argument.patch
-Patch28:        systemd-backport-when-deserializing-always-use-read_line.patch
-Patch29:        systemd-backport-enforce-a-limit-on-status-texts-recvd-from-services.patch
+#Patch25:        systemd-225-add-pam-systemd-timeout-argument.patch
+#Patch28:        systemd-backport-when-deserializing-always-use-read_line.patch
+#Patch29:        systemd-backport-enforce-a-limit-on-status-texts-recvd-from-services.patch
 Patch30:        systemd-backport-fix-deserialization-of-dev_t.patch
-Patch31:        systemd-backport-rework-serialization-v3.patch
+#Patch31:        systemd-backport-rework-serialization-v3.patch
 #Patch32:        systemd-239-dhcp6-client-CVE-2018-15688-fix.patch
-Patch35:        systemd-backport-journald-set-a-limit-on-the-number-of-fields-1k.patch
+#Patch35:        systemd-backport-journald-set-a-limit-on-the-number-of-fields-1k.patch
 Patch36:        systemd-backport-fuzz-decrease-DATA_SIZE_MAX.patch
-Patch37:        systemd-backport-journal-fix-syslog_parse_identifier.patch
+#Patch37:        systemd-backport-journal-fix-syslog_parse_identifier.patch
 Patch38:        systemd-backport-If-the-notification-message-length-is-0-ignore-the-m.patch
-Patch39:        systemd-backport-pam-systemd-use-secure_getenv-rather-than-getenv.patch
+#Patch39:        systemd-backport-pam-systemd-use-secure_getenv-rather-than-getenv.patch
 # JB#49681 related patches
 Patch41:        0001-aarch64-Force-udev-path.-Contributes-to-JB-49681.patch
-Patch42:        0002-We-do-not-have-a-clean-environment-where-HAVE_SPIT_U.patch
+#Patch42:        0002-We-do-not-have-a-clean-environment-where-HAVE_SPIT_U.patch
 # end
-Patch43:        systemd-240-core-undo-the-dependency-inversion-between-unit.h-an.patch
+#Patch43:        systemd-240-core-undo-the-dependency-inversion-between-unit.h-an.patch
 #Patch44:        systemd-239-core-don-t-include-libmount.h-in-a-header-file-8580.patch
 Patch45:        systemd-pam_selinux-remove.patch
-Patch46:        systemd-241-meson-rename-Ddebug-to-Ddebug-extra.patch
-Patch47:        systemd-240-meson-unify-linux-stat.h-check-with-other-checks-and.patch
+#Patch46:        systemd-241-meson-rename-Ddebug-to-Ddebug-extra.patch
+#Patch47:        systemd-240-meson-unify-linux-stat.h-check-with-other-checks-and.patch
 #Patch48:        systemd-239-meson-avoid-warning-about-comparison-of-bool-and-str.patch
-Patch49:        systemd-240-meson-drop-name-argument-in-cc.has_argument-8878.patch
-Patch50:        systemd-240-meson-use-triple-quote-delimition-in-one-more-place.patch
+#Patch49:        systemd-240-meson-drop-name-argument-in-cc.has_argument-8878.patch
+#Patch50:        systemd-240-meson-use-triple-quote-delimition-in-one-more-place.patch
 Patch51:        systemd-241-coredump-only-install-coredump.conf-when-ENABLED_COR.patch
 Patch52:        systemd-fix-fstab-generator.diff
-Patch53:        systemd-240-core-dont-t-remount-sys-fs-cgroup-for-relabel-if-not.patch
+#Patch53:        systemd-240-core-dont-t-remount-sys-fs-cgroup-for-relabel-if-not.patch
 #Patch54:        systemd-239-core-do-not-free-heap-allocated-strings-8391.patch
 Patch55:        systemd-disable-power-key-handling.diff
 #Patch56:        systemd-239-core-when-reloading-delay-any-actions-on-journal-and.patch
-Patch57:        systemd-revert-PID-file-hardening-for-booster-silica-qt5.diff
-Patch58:        systemd-240-core-remove-support-for-API-bus-started-outside-our-.patch
-Patch59:        systemd-240-units-add-new-system-update-pre.target.patch
+#Patch57:        systemd-revert-PID-file-hardening-for-booster-silica-qt5.diff
+#Patch58:        systemd-240-core-remove-support-for-API-bus-started-outside-our-.patch
+#Patch59:        systemd-240-units-add-new-system-update-pre.target.patch
 Patch60:        systemd-Fix-udev-firmware-events-dependencies.patch
-Patch61:        systemd-245-polkit-async-CVE-2020-1712.diff
+#Patch61:        systemd-245-polkit-async-CVE-2020-1712.diff
 Patch62:        systemd-pam_limits-fix.patch
 Patch63:        systemd-249-journald-Retry-if-posix_fallocate-returned-1-EINTR.patch
 Patch64:        systemd-meson-do-not-fail-if-rsync-is-not-installed-with-mes.patch
@@ -76,15 +76,15 @@ Patch64:        systemd-meson-do-not-fail-if-rsync-is-not-installed-with-mes.pat
 Patch70:        0003-Move-large-array-out-of-stack.patch
 #Patch71:        systemd-239-test-execute-simplify-checks-if-grep-output-is-empty.patch
 #Patch72:        systemd-239-test-execute-allow-sit0-to-exist-in-private-network-.patch
-Patch73:        systemd-240-test-execute-filter-out-ip6tnl0-and-ip6gre0-interfac.patch
-Patch74:        systemd-241-test-network-ignore-tunnel-devices-automatically-add.patch
+#Patch73:        systemd-240-test-execute-filter-out-ip6tnl0-and-ip6gre0-interfac.patch
+#Patch74:        systemd-241-test-network-ignore-tunnel-devices-automatically-add.patch
 Patch75:        systemd-240-test-fix-tests-for-supplementary-groups.patch
-Patch76:        0004-Fix-busybox-compatibility-for-test-execute.patch
-Patch77:        0005-Skip-tests-in-test-execute-that-don-t-work.patch
+#Patch76:        0004-Fix-busybox-compatibility-for-test-execute.patch
+#Patch77:        0005-Skip-tests-in-test-execute-that-don-t-work.patch
 # This patch serves two purposes: it adds needed "#include <sys/sysmacros.h>"
 # and initializes variables with automatic cleanup functions to silence
 # compiler warnings.
-Patch99:        systemd-238_fix_build_with_glibc228.patch
+#Patch99:        systemd-238_fix_build_with_glibc228.patch
 
 %if %{without systemd_bootstrap}
 BuildRequires:  pkgconfig(glib-2.0)
