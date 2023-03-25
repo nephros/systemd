@@ -34,7 +34,7 @@ Patch9:         systemd-208-do-not-pull-4-megs-from-stack-for-journal-send-test.
 Patch20:        systemd-Define-__NR_kcmp-if-it-is-not-defined.patch
 # Workaround for JB#36605. Should be removed after implementing UDEV events
 # handling in initramfs.
-Patch24:        systemd-udev-lvm-workaround.patch
+#Patch24:        systemd-udev-lvm-workaround.patch
 Patch25:        systemd-225-add-pam-systemd-timeout-argument.patch
 Patch28:        systemd-backport-when-deserializing-always-use-read_line.patch
 Patch29:        systemd-backport-enforce-a-limit-on-status-texts-recvd-from-services.patch
