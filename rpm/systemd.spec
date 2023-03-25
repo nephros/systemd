@@ -40,7 +40,7 @@ Patch28:        systemd-backport-when-deserializing-always-use-read_line.patch
 Patch29:        systemd-backport-enforce-a-limit-on-status-texts-recvd-from-services.patch
 Patch30:        systemd-backport-fix-deserialization-of-dev_t.patch
 Patch31:        systemd-backport-rework-serialization-v3.patch
-Patch32:        systemd-239-dhcp6-client-CVE-2018-15688-fix.patch
+#Patch32:        systemd-239-dhcp6-client-CVE-2018-15688-fix.patch
 Patch35:        systemd-backport-journald-set-a-limit-on-the-number-of-fields-1k.patch
 Patch36:        systemd-backport-fuzz-decrease-DATA_SIZE_MAX.patch
 Patch37:        systemd-backport-journal-fix-syslog_parse_identifier.patch
@@ -51,19 +51,19 @@ Patch41:        0001-aarch64-Force-udev-path.-Contributes-to-JB-49681.patch
 Patch42:        0002-We-do-not-have-a-clean-environment-where-HAVE_SPIT_U.patch
 # end
 Patch43:        systemd-240-core-undo-the-dependency-inversion-between-unit.h-an.patch
-Patch44:        systemd-239-core-don-t-include-libmount.h-in-a-header-file-8580.patch
+#Patch44:        systemd-239-core-don-t-include-libmount.h-in-a-header-file-8580.patch
 Patch45:        systemd-pam_selinux-remove.patch
 Patch46:        systemd-241-meson-rename-Ddebug-to-Ddebug-extra.patch
 Patch47:        systemd-240-meson-unify-linux-stat.h-check-with-other-checks-and.patch
-Patch48:        systemd-239-meson-avoid-warning-about-comparison-of-bool-and-str.patch
+#Patch48:        systemd-239-meson-avoid-warning-about-comparison-of-bool-and-str.patch
 Patch49:        systemd-240-meson-drop-name-argument-in-cc.has_argument-8878.patch
 Patch50:        systemd-240-meson-use-triple-quote-delimition-in-one-more-place.patch
 Patch51:        systemd-241-coredump-only-install-coredump.conf-when-ENABLED_COR.patch
 Patch52:        systemd-fix-fstab-generator.diff
 Patch53:        systemd-240-core-dont-t-remount-sys-fs-cgroup-for-relabel-if-not.patch
-Patch54:        systemd-239-core-do-not-free-heap-allocated-strings-8391.patch
+#Patch54:        systemd-239-core-do-not-free-heap-allocated-strings-8391.patch
 Patch55:        systemd-disable-power-key-handling.diff
-Patch56:        systemd-239-core-when-reloading-delay-any-actions-on-journal-and.patch
+#Patch56:        systemd-239-core-when-reloading-delay-any-actions-on-journal-and.patch
 Patch57:        systemd-revert-PID-file-hardening-for-booster-silica-qt5.diff
 Patch58:        systemd-240-core-remove-support-for-API-bus-started-outside-our-.patch
 Patch59:        systemd-240-units-add-new-system-update-pre.target.patch
@@ -74,8 +74,8 @@ Patch63:        systemd-249-journald-Retry-if-posix_fallocate-returned-1-EINTR.p
 Patch64:        systemd-meson-do-not-fail-if-rsync-is-not-installed-with-mes.patch
 # Unit test fixes JB#52768
 Patch70:        0003-Move-large-array-out-of-stack.patch
-Patch71:        systemd-239-test-execute-simplify-checks-if-grep-output-is-empty.patch
-Patch72:        systemd-239-test-execute-allow-sit0-to-exist-in-private-network-.patch
+#Patch71:        systemd-239-test-execute-simplify-checks-if-grep-output-is-empty.patch
+#Patch72:        systemd-239-test-execute-allow-sit0-to-exist-in-private-network-.patch
 Patch73:        systemd-240-test-execute-filter-out-ip6tnl0-and-ip6gre0-interfac.patch
 Patch74:        systemd-241-test-network-ignore-tunnel-devices-automatically-add.patch
 Patch75:        systemd-240-test-fix-tests-for-supplementary-groups.patch
