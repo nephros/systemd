@@ -1,0 +1,164 @@
+commit 15a0a7fec861b2fefa0a0ae50e39960e1e6d43a5
+Author: nephros <nemo@pgxperiiia10>
+Date:   Tue Aug 6 19:11:27 2024 +0200
+
+    Add a chmod/chown builtin
+
+diff --git a/src/udev/meson.build b/src/udev/meson.build
+index de2fd2d..40d7b7a 100644
+--- a/src/udev/meson.build
++++ b/src/udev/meson.build
+@@ -67,6 +67,8 @@ if conf.get('HAVE_ACL') == 1
+                                  sd_login_c]
+ endif
+ 
++libudev_core_sources += ['udev-builtin-fperms.c']
++
+ ############################################################
+ 
+ generate_keyboard_keys_list = find_program('generate-keyboard-keys-list.sh')
+diff --git a/src/udev/udev-builtin-fperms.c b/src/udev/udev-builtin-fperms.c
+new file mode 100644
+index 0000000..78b8f0e
+--- /dev/null
++++ b/src/udev/udev-builtin-fperms.c
+@@ -0,0 +1,107 @@
++/* SPDX-License-Identifier: GPL-2.0+ */
++/*
++ * manage device node owner and permissions
++ *
++ * Copyright 2010-2012 Kay Sievers <kay@vrfy.org>
++ * Copyright 2010 Lennart Poettering
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 2 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <errno.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <unistd.h>
++
++#include <sys/stat.h>
++#include <pwd.h>
++#include <grp.h>
++
++#include "sd-login.h"
++
++#include "udev.h"
++#include "util.h"
++
++static int builtin_fperms(struct udev_device *dev, int argc, char *argv[], bool test) {
++        int r;
++        const char *path = NULL;
++        bool changed_owners = false;
++        bool changed_perms = false;
++
++        if (argc != 4) {
++            r = -EINVAL;
++            log_full_errno(LOG_ERR, r, "Invalid parameters");
++            goto finish;
++        }
++
++        path = udev_device_get_syspath(dev);
++
++        /* CHOWN */
++        struct passwd *pwd;
++        struct group  *grp;
++        uid_t uid;
++        gid_t gid;
++
++        pwd = getpwnam(argv[1]);
++        if (pwd == NULL) {
++                r = -1;
++                log_error("Failed to get uid");
++                goto finish;
++        }
++        uid = pwd->pw_uid;
++
++        grp = getgrnam(argv[2]);
++        if (grp == NULL) {
++                r = -1;
++                log_error("Failed to get gid");
++                goto finish;
++        }
++        gid = grp->gr_gid;
++
++        r = chown(path, uid, gid);
++        if (r < 0) {
++                log_full_errno(r == -ENOENT ? LOG_DEBUG : LOG_ERR, r, "Failed to apply ownership on %s: %m", path);
++                goto finish;
++        }
++
++        changed_owners = true;
++
++        /* CHMOD */
++        char *mode = argv[3];
++        int i;
++        i = strtol(mode, 0, 8);
++
++        r = chmod (path,i);
++        if (r < 0) {
++                log_full_errno(r == -ENOENT ? LOG_DEBUG : LOG_ERR, r, "Failed to apply permissions on %s: %m", path);
++                goto finish;
++        }
++
++        changed_perms = true;
++        r = 0;
++
++finish:
++        // TODO: restore original state if either operation failed.
++        if (path && !changed_owners) {
++        }
++        if (path && !changed_perms) {
++        }
++        return r < 0 ? EXIT_FAILURE : EXIT_SUCCESS;
++}
++
++const struct udev_builtin udev_builtin_fperms = {
++        .name = "fperms",
++        .cmd = builtin_fperms,
++        .help = "Manage device node ownership and permissions",
++};
+diff --git a/src/udev/udev-builtin.c b/src/udev/udev-builtin.c
+index db2b687..c6ee808 100644
+--- a/src/udev/udev-builtin.c
++++ b/src/udev/udev-builtin.c
+@@ -45,6 +45,7 @@ static const struct udev_builtin *builtins[] = {
+ #if HAVE_ACL
+         [UDEV_BUILTIN_UACCESS] = &udev_builtin_uaccess,
+ #endif
++        [UDEV_BUILTIN_FPERMS] = &udev_builtin_fperms,
+ };
+ 
+ void udev_builtin_init(struct udev *udev) {
+diff --git a/src/udev/udev.h b/src/udev/udev.h
+index ea11c2d..730cac5 100644
+--- a/src/udev/udev.h
++++ b/src/udev/udev.h
+@@ -164,6 +164,7 @@ enum udev_builtin_cmd {
+ #if HAVE_ACL
+         UDEV_BUILTIN_UACCESS,
+ #endif
++        UDEV_BUILTIN_FPERMS,
+         UDEV_BUILTIN_MAX
+ };
+ struct udev_builtin {
+@@ -190,6 +191,7 @@ extern const struct udev_builtin udev_builtin_net_setup_link;
+ extern const struct udev_builtin udev_builtin_path_id;
+ extern const struct udev_builtin udev_builtin_usb_id;
+ extern const struct udev_builtin udev_builtin_uaccess;
++extern const struct udev_builtin udev_builtin_fperms;
+ void udev_builtin_init(struct udev *udev);
+ void udev_builtin_exit(struct udev *udev);
+ enum udev_builtin_cmd udev_builtin_lookup(const char *command);

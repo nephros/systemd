@@ -90,6 +90,9 @@ Patch81:        systemd-backport-mount-setup-fix-segfault-in-mount_cgroup_contro
 Patch82:        systemd-backport-strv-rework-FOREACH_STRING-macro.patch
 Patch83:        systemd-workaround-for-building-with-gcc-13-or-newer.patch
 
+# add a oneshot builtin for chmod/chown
+Patch85:        systemd-add-fperms-builtin.patch
+
 # This patch serves two purposes: it adds needed "#include <sys/sysmacros.h>"
 # and initializes variables with automatic cleanup functions to silence
 # compiler warnings.
