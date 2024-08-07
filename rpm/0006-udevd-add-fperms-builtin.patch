@@ -1,4 +1,4 @@
-commit 15a0a7fec861b2fefa0a0ae50e39960e1e6d43a5
+commit ca552bfb24dcb5969c45c905bc2e579a8acfdab5
 Author: nephros <nemo@pgxperiiia10>
 Date:   Tue Aug 6 19:11:27 2024 +0200
 
@@ -19,10 +19,10 @@ index de2fd2d..40d7b7a 100644
  generate_keyboard_keys_list = find_program('generate-keyboard-keys-list.sh')
 diff --git a/src/udev/udev-builtin-fperms.c b/src/udev/udev-builtin-fperms.c
 new file mode 100644
-index 0000000..78b8f0e
+index 0000000..6359b40
 --- /dev/null
 +++ b/src/udev/udev-builtin-fperms.c
-@@ -0,0 +1,107 @@
+@@ -0,0 +1,129 @@
 +/* SPDX-License-Identifier: GPL-2.0+ */
 +/*
 + * manage device node owner and permissions
@@ -47,16 +47,12 @@ index 0000000..78b8f0e
 +#include <errno.h>
 +#include <stdio.h>
 +#include <stdlib.h>
-+#include <unistd.h>
-+
-+#include <sys/stat.h>
-+#include <pwd.h>
-+#include <grp.h>
-+
-+#include "sd-login.h"
 +
 +#include "udev.h"
 +#include "util.h"
++
++#include <pwd.h>
++#include <grp.h>
 +
 +static int builtin_fperms(struct udev_device *dev, int argc, char *argv[], bool test) {
 +        int r;
@@ -64,21 +60,45 @@ index 0000000..78b8f0e
 +        bool changed_owners = false;
 +        bool changed_perms = false;
 +
-+        if (argc != 4) {
-+            r = -EINVAL;
-+            log_full_errno(LOG_ERR, r, "Invalid parameters");
-+            goto finish;
-+        }
-+
-+        path = udev_device_get_syspath(dev);
-+
 +        /* CHOWN */
 +        struct passwd *pwd;
 +        struct group  *grp;
 +        uid_t uid;
 +        gid_t gid;
++        /* CHMOD */
++        char *modestr;
++        mode_t newmode;
++        /* original perms/ownership */
++        mode_t operms;
++        uid_t ouid;
++        gid_t ogid;
++
++        if (argc != 4) {
++                r = -EINVAL;
++                log_full_errno(LOG_ERR, r, "Invalid parameters");
++                goto finish;
++        }
 +
 +        pwd = getpwnam(argv[1]);
++        grp = getgrnam(argv[2]);
++        modestr = argv[3];
++
++        path = udev_device_get_syspath(dev);
++        if (path)
++                log_debug("Found syspath: %s", path);
++
++        /* save original owners and permissions: */
++
++        if (path) {
++                struct stat st;
++                if (stat(path, &st) == 0){
++                        operms = st.st_mode;
++                        ouid = st.st_uid;
++                        ogid = st.st_gid;
++                }
++        }
++
++        /* CHOWN */
 +        if (pwd == NULL) {
 +                r = -1;
 +                log_error("Failed to get uid");
@@ -86,7 +106,6 @@ index 0000000..78b8f0e
 +        }
 +        uid = pwd->pw_uid;
 +
-+        grp = getgrnam(argv[2]);
 +        if (grp == NULL) {
 +                r = -1;
 +                log_error("Failed to get gid");
@@ -103,24 +122,27 @@ index 0000000..78b8f0e
 +        changed_owners = true;
 +
 +        /* CHMOD */
-+        char *mode = argv[3];
-+        int i;
-+        i = strtol(mode, 0, 8);
++        newmode = strtol(modestr, 0, 8);
 +
-+        r = chmod (path,i);
++        r = chmod (path, newmode);
 +        if (r < 0) {
 +                log_full_errno(r == -ENOENT ? LOG_DEBUG : LOG_ERR, r, "Failed to apply permissions on %s: %m", path);
 +                goto finish;
 +        }
 +
 +        changed_perms = true;
++
 +        r = 0;
 +
 +finish:
-+        // TODO: restore original state if either operation failed.
-+        if (path && !changed_owners) {
++        // restore original state if either operation failed.
++        if ((r<0) && path && !changed_owners) {
++                if (ouid && ogid)
++                    chown(path, ouid, ogid);
 +        }
-+        if (path && !changed_perms) {
++        if ((r<0) && path && !changed_perms) {
++                if (operms)
++                    chmod (path, operms);
 +        }
 +        return r < 0 ? EXIT_FAILURE : EXIT_SUCCESS;
 +}
