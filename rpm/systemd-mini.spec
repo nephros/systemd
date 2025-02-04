@@ -91,6 +91,7 @@ Patch82:        systemd-backport-strv-rework-FOREACH_STRING-macro.patch
 Patch83:        systemd-workaround-for-building-with-gcc-13-or-newer.patch
 
 # add a oneshot builtin for chmod/chown
+# the purpose of this is to avoid chown/chmod calls in udev rules files
 Patch85:        0006-udevd-add-fperms-builtin.patch
 
 # This patch serves two purposes: it adds needed "#include <sys/sysmacros.h>"
